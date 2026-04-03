@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 
+const API_URL = "https://project5-fullstack.onrender.com";
+
 function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
 
   const getTasks = async () => {
-    const response = await fetch("http://localhost:5000/tasks");
+    const response = await fetch(`${API_URL}/tasks`);
     const data = await response.json();
     setTasks(data);
   };
@@ -13,7 +15,7 @@ function App() {
   const addTask = async () => {
     if (!title) return;
 
-    await fetch("http://localhost:5000/tasks", {
+    await fetch(`${API_URL}/tasks`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -26,14 +28,14 @@ function App() {
   };
 
   const deleteTask = async (id) => {
-    await fetch(`http://localhost:5000/tasks/${id}`, {
+    await fetch(`${API_URL}/tasks/${id}`, {
       method: "DELETE",
     });
     getTasks();
   };
 
   const toggleComplete = async (task) => {
-    await fetch(`http://localhost:5000/tasks/${task.id}`, {
+    await fetch(`${API_URL}/tasks/${task.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -48,45 +50,45 @@ function App() {
   }, []);
 
   return (
-  <div style={{ padding: "20px", maxWidth: "500px", margin: "auto" }}>
-    <h1 style={{ textAlign: "center" }}>Task Manager</h1>
+    <div style={{ padding: "20px", maxWidth: "500px", margin: "auto" }}>
+      <h1 style={{ textAlign: "center" }}>Task Manager</h1>
 
-    <div style={{ display: "flex", gap: "10px" }}>
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Enter task"
-        style={{ flex: 1, padding: "8px" }}
-      />
-      <button onClick={addTask}>Add</button>
-    </div>
+      <div style={{ display: "flex", gap: "10px" }}>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Enter task"
+          style={{ flex: 1, padding: "8px" }}
+        />
+        <button onClick={addTask}>Add</button>
+      </div>
 
-    <ul style={{ listStyle: "none", padding: 0, marginTop: "20px" }}>
-      {tasks.map((task) => (
-        <li
-          key={task.id}
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            padding: "10px",
-            borderBottom: "1px solid #ccc",
-          }}
-        >
-          <span
-            onClick={() => toggleComplete(task)}
+      <ul style={{ listStyle: "none", padding: 0, marginTop: "20px" }}>
+        {tasks.map((task) => (
+          <li
+            key={task.id}
             style={{
-              textDecoration: task.completed ? "line-through" : "none",
-              cursor: "pointer",
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "10px",
+              borderBottom: "1px solid #ccc",
             }}
           >
-            {task.title}
-          </span>
-          <button onClick={() => deleteTask(task.id)}>❌</button>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+            <span
+              onClick={() => toggleComplete(task)}
+              style={{
+                textDecoration: task.completed ? "line-through" : "none",
+                cursor: "pointer",
+              }}
+            >
+              {task.title}
+            </span>
+            <button onClick={() => deleteTask(task.id)}>❌</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default App;
